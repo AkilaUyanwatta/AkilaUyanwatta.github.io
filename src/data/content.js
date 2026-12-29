@@ -1,3 +1,5 @@
+import hexacopter from "../assets/hexacopter.jpg";
+
 // Edit this file to change the chart and the project list.
 // Dates are "YYYY-MM". Leave out "to" for something that is still going on.
 export const channels = [
@@ -11,11 +13,6 @@ export const channels = [
 
 const github = "https://github.com/AkilaUyanwatta/";
 export const projects = [
-  {
-    name: "Instacheck",
-    text: "Shows who doesn't follow you back on Instagram. It reads your own data export in the browser, so nothing is uploaded.",
-    links: [["Open Instacheck", "https://instacheck.pages.dev"], ["Instacheck code", github + "Instacheck"]],
-  },
   {
     name: "Status monitor",
     text: "A public status page designed for free hosting. Node.js with no npm dependencies, and SQLite backed up continuously to Cloudflare R2.",
@@ -35,5 +32,17 @@ export const projects = [
     name: "BM-Signals",
     text: "Heart, brain and muscle signals explored in Python. The traces at the top of this page come from its muscle recording.",
     links: [["BM-Signals code", github + "BM-Signals"]],
+  },
+  {
+    name: "Hexacopter",
+    text: "A six-motor drone I built as a student. It can fly by itself, with nobody at the controls.",
+    photo: hexacopter,
+    alt: "Black and red hexacopter on a tiled floor, seen from above",
+    links: [],
+  },
+  {
+    name: "Instacheck",
+    text: "Shows who doesn't follow you back on Instagram. It reads your own data export in the browser, so nothing is uploaded.",
+    links: [["Open Instacheck", "https://instacheck.pages.dev"], ["Instacheck code", github + "Instacheck"]],
   },
 ];
