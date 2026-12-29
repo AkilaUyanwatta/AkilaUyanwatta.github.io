@@ -1,5 +1,3 @@
-import hexacopter from "../assets/hexacopter.jpg";
-
 // Edit this file to change the chart and the project list.
 // Dates are "YYYY-MM". Leave out "to" for something that is still going on.
 export const channels = [
@@ -36,8 +34,6 @@ export const projects = [
   {
     name: "Hexacopter",
     text: "A six-motor drone I built as a student. It can fly by itself, with nobody at the controls.",
-    photo: hexacopter,
-    alt: "Black and red hexacopter on a tiled floor, seen from above",
     links: [],
   },
   {

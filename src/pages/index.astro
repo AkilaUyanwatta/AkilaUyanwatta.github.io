@@ -74,7 +74,7 @@ const description = "Technical and team lead in Sri Lanka, building payment and 
         <h1>I build payment and retail software that large stores rely on.</h1>
         <p>I'm a technical and team lead at a leading retail software company, based in Sri Lanka. Before software, I trained as a biomedical engineer and learned to read signals from the body.</p>
         </div>
-        <Image class="portrait" src={portrait} alt="Akila Uyanwatta in a white shirt and purple tie" widths={[320, 640, 740]} sizes="(max-width: 48rem) 14rem, 20rem" loading="eager" />
+        <Image class="portrait" src={portrait} alt="Akila Uyanwatta in a red graduation gown, arms folded" quality="high" loading="eager" />
       </div>
 
       <section class="chart" aria-labelledby="chart-title">
@@ -124,7 +124,6 @@ const description = "Technical and team lead in Sri Lanka, building payment and 
             <li>
               <h3>{p.name}</h3>
               <p>{p.text}</p>
-              {p.photo && <Image class="photo" src={p.photo} alt={p.alt} widths={[400, 800, 1200]} sizes="(max-width: 48rem) 90vw, 32rem" />}
               {p.links.length > 0 && <p class="links">{p.links.map(([text, href]) => <a href={href}>{text}</a>)}</p>}
             </li>
           ))}
