@@ -1,15 +1,26 @@
 # akilauyanwatta.github.io
 
-My portfolio site, covering my education, research, and electronics and drone projects.
+My portfolio site: https://akilauyanwatta.github.io
 
-**Visit: https://akilauyanwatta.github.io**
+A fully static page built with [Astro](https://astro.build), with no JavaScript in the browser. The career chart is drawn as SVG when the site is built.
 
-Built with Angular 11 in 2020 and hosted on GitHub Pages. This repository holds the compiled site, not the Angular source.
+## Run it
 
-To view it locally:
+You need Node.js 22.12 or later.
 
 ```bash
-python3 -m http.server 8000
+npm install
+npm run dev
 ```
 
-Then open http://localhost:8000.
+## Change it
+
+- **Dates and projects:** `src/data/content.js`
+- **Text:** `src/pages/index.astro`
+- **Styles:** `src/styles/site.css`
+
+Pushing to `main` publishes the site through GitHub Actions.
+
+## Credits
+
+The chart traces in `src/data/emg.json` are derived from [Ninapro](https://ninapro.hevs.ch/) DB1. The typeface is Atkinson Hyperlegible Next.

@@ -1,0 +1,152 @@
+---
+import "@fontsource-variable/atkinson-hyperlegible-next";
+import "../styles/site.css";
+import emg from "../data/emg.json";
+import { channels, projects } from "../data/content.js";
+
+const month = (s) => { const [y, m] = s.split("-").map(Number); return y * 12 + m - 1; };
+const today = new Date();
+const start = month("2016-10");
+const end = today.getFullYear() * 12 + today.getMonth() + 1;
+const span = end - start;
+const pos = (m) => ((m - start) / span) * 100;
+
+const label = (s) =>
+  new Date(Date.UTC(+s.slice(0, 4), +s.slice(5) - 1)).toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
+const dates = (p) => (p.to ? `${label(p.from)} to ${label(p.to)}` : `${label(p.from)} to now`);
+
+// Each trace uses the recording's movement samples while the work was going on,
+// and its resting samples the rest of the time.
+const POINTS = 1500;
+const H = 60;
+const trace = (periods, signal) => {
+  const paths = { active: "", rest: "" };
+  let last = "", moving = 0, resting = 0;
+  for (let i = 0; i < POINTS; i++) {
+    const m = start + (i / (POINTS - 1)) * span;
+    const kind = periods.some((p) => m >= month(p.from) && m <= (p.to ? month(p.to) + 1 : end)) ? "active" : "rest";
+    const v = kind === "active" ? signal.move[moving++ % signal.move.length] : signal.rest[resting++ % signal.rest.length];
+    const point = `${((i / (POINTS - 1)) * 1000).toFixed(1)} ${(H - 2 - v * (H - 4)).toFixed(1)}`;
+    paths[kind] += (kind === last ? "L" : "M") + point;
+    last = kind;
+  }
+  return paths;
+};
+
+const years = [];
+for (let y = 2017; y * 12 < end; y++) years.push(y);
+
+const title = "Akila Uyanwatta, technical lead";
+const description = "Technical and team lead in Sri Lanka, building payment and retail software for large international stores.";
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={Astro.site} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#FBE6E8" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={Astro.site} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="hero">
+      <div class="bar wrap">
+        <p class="name">Akila Uyanwatta</p>
+        <nav aria-label="Main">
+          <a href="#work">Work</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+
+      <div class="intro wrap">
+        <h1>I build payment and retail software that large stores rely on.</h1>
+        <p>I'm a technical and team lead at a leading retail software company, based in Sri Lanka. Before software, I trained as a biomedical engineer and learned to read signals from the body.</p>
+      </div>
+
+      <section class="chart" aria-labelledby="chart-title">
+        <div class="wrap">
+          <h2 id="chart-title">What I've been doing since 2016</h2>
+          <ul class="channels">
+            {channels.map((c, i) => {
+              const t = trace(c.periods, emg[i]);
+              return <li>
+                <div class="channel-label">
+                  <h3>{c.name}</h3>
+                  {c.periods.map((p) => <p>{dates(p)}</p>)}
+                </div>
+                <svg viewBox={`0 0 1000 ${H}`} preserveAspectRatio="none" aria-hidden="true">
+                  <path class="rest" d={t.rest} />
+                  <path class="active" d={t.active} />
+                </svg>
+              </li>;
+            })}
+          </ul>
+          <div class="axis" aria-hidden="true">
+            {years.map((y) => <span class:list={{ odd: y % 2, edge: pos(y * 12) > 88 }} style={`left:${pos(y * 12).toFixed(2)}%`}>{y}</span>)}
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <main id="main" class="wrap">
+      <section id="work" class="split">
+        <h2>Work</h2>
+        <div class="prose">
+          <h3>Payments</h3>
+          <p>Much of my work has been taking card and wallet integrations from the first spec, through certification, to live stores.</p>
+          <h3>Software that ships to enterprises</h3>
+          <p>I care about software that is stable and scales. I've built software solid enough to be distributed to enterprise customers.</p>
+          <h3>Teams and customers</h3>
+          <p>I lead a customer team, settle technical designs, review code and still write it. I've met with customers from Mexico, the USA, Denmark, the UK, Germany and Switzerland, both face to face and online.</p>
+          <h3>AI, heavily</h3>
+          <p>I run multi-agent coding workflows on the latest frontier models to get as much done as I can. When a workflow proves useful, I turn it into a skill that others can use. Two of them are below.</p>
+        </div>
+      </section>
+
+      <section id="projects" class="split">
+        <h2>Projects</h2>
+        <ul class="projects">
+          {projects.map((p) => (
+            <li>
+              <h3>{p.name}</h3>
+              <p>{p.text}</p>
+              <p class="links">{p.links.map(([text, href]) => <a href={href}>{text}</a>)}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="split">
+        <h2>Before software</h2>
+        <div class="prose">
+          <h3>Research</h3>
+          <p>I co-authored <a href="https://doi.org/10.1145/3431832.3431835">LoRadar</a>, a tool for monitoring LoRa sensor networks by listening to their traffic. It was published in ACM SIGCOMM Computer Communication Review in 2020, after an internship at UNSW Sydney.</p>
+          <h3>Teaching</h3>
+          <p>I've been a visiting lecturer in data structures and algorithms, and in pervasive computing.</p>
+          <h3>Physics</h3>
+          <p>I won a bronze medal for Sri Lanka at the 2016 International Physics Olympiad.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <div class="wrap">
+        <h2>Want to talk?</h2>
+        <p>LinkedIn is the best place to reach me.</p>
+        <p class="links">
+          <a class="button" href="https://www.linkedin.com/in/akilauyanwatta">Message me on LinkedIn</a>
+          <a href="https://github.com/AkilaUyanwatta">See my GitHub</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
