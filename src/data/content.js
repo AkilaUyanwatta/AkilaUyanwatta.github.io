@@ -16,7 +16,7 @@ export const projects = [
     text: "See music as you hear it, and train your ear and voice. It draws the notes in a song or from your microphone, scores your singing, and teaches music theory. Your audio stays in the browser.",
     links: [
       ["Learn music theory", "https://akilauyanwatta.github.io/spectrogram/theory.html"],
-      ["Open the player", "https://akilauyanwatta.github.io/spectrogram/"],
+      ["Open the player", "https://akilauyanwatta.github.io/spectrogram/spectro.html"],
       ["Spectrogram code", github + "spectrogram"],
     ],
   },
