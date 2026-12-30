@@ -12,6 +12,15 @@ export const channels = [
 const github = "https://github.com/AkilaUyanwatta/";
 export const projects = [
   {
+    name: "Spectrogram",
+    text: "See music as you hear it, and train your ear and voice. It draws the notes in a song or from your microphone, scores your singing, and teaches music theory. Your audio stays in the browser.",
+    links: [
+      ["Learn music theory", "https://akilauyanwatta.github.io/spectrogram/theory.html"],
+      ["Open the player", "https://akilauyanwatta.github.io/spectrogram/"],
+      ["Spectrogram code", github + "spectrogram"],
+    ],
+  },
+  {
     name: "Status monitor",
     text: "A public status page designed for free hosting. Node.js with no npm dependencies, and SQLite backed up continuously to Cloudflare R2.",
     links: [["Status monitor code", github + "status-monitor"]],
