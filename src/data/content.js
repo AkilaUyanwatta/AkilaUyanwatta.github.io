@@ -13,8 +13,9 @@ const github = "https://github.com/AkilaUyanwatta/";
 export const projects = [
   {
     name: "Spectrogram",
-    text: "See music as you hear it, and train your ear and voice. It draws the notes in a song or from your microphone, scores your singing, and teaches music theory. Your audio stays in the browser.",
+    text: "A practice app for singers and music learners. It sets a 10-minute daily plan, scores your singing, teaches music theory, and finds the melody in a song so you can practise it. It works offline, and your audio stays in the browser.",
     links: [
+      ["Start practising", "https://akilauyanwatta.github.io/spectrogram/today.html"],
       ["Learn music theory", "https://akilauyanwatta.github.io/spectrogram/theory.html"],
       ["Open the player", "https://akilauyanwatta.github.io/spectrogram/spectro.html"],
       ["Spectrogram code", github + "spectrogram"],
@@ -32,7 +33,7 @@ export const projects = [
   },
   {
     name: "Reel maker",
-    text: "A Claude Code skill that turns a folder of clips into a reel, working step by step with DaVinci Resolve.",
+    text: "A Claude Code skill that turns a folder of clips, or one long video, into reels, working step by step with DaVinci Resolve. It can also subtitle a finished video from its lyrics or script.",
     links: [["Reel maker code", github + "reel-creator-claude-skill"]],
   },
   {
