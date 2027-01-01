@@ -35,8 +35,9 @@ const trace = (periods, signal) => {
   return paths;
 };
 
+// A new year is labelled once there is room for it; before that it would stick out of the page.
 const years = [];
-for (let y = 2017; y * 12 < end; y++) years.push(y);
+for (let y = 2017; pos(y * 12) <= 92; y++) years.push(y);
 
 const title = "Akila Uyanwatta, technical lead";
 const description = "Technical and team lead in Sri Lanka, building payment and retail software for large international stores.";
